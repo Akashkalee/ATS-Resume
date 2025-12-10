@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="ATS Resume Tracker - Optimize your resume against job descriptions with AI-powered analysis and get actionable improvement suggestions.">
+    <meta name="keywords" content="ATS, resume tracker, job application, resume optimization, career tools">
+    <meta name="author" content="ATS Tracker">
+    <title>ATS Resume Tracker - Optimize Your Resume for Job Success</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="logo">
+                <span class="logo-icon">📊</span>
+                <h1>ATS Resume Tracker</h1>
+            </div>
+            <p class="subtitle">Analyze your resume against job descriptions and get intelligent suggestions to improve
+                your chances</p>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <div class="container">
+            <!-- Input Section -->
+            <section class="input-section">
+                <div class="input-grid">
+                    <!-- Job Description Input -->
+                    <div class="input-card">
+                        <h3><span class="card-icon">💼</span> Job Description</h3>
+                        <label for="jobDescription">Paste the job description you're applying for:</label>
+                        <textarea id="jobDescription"
+                            placeholder="Paste the complete job description here, including requirements, responsibilities, qualifications, and preferred skills..."
+                            aria-label="Job Description Input"></textarea>
+                    </div>
+
+                    <!-- Resume Input -->
+                    <div class="input-card">
+                        <h3><span class="card-icon">📄</span> Your Resume</h3>
+                        <label for="resume">Paste your resume content:</label>
+                        <textarea id="resume"
+                            placeholder="Paste your complete resume here, including work experience, skills, education, and achievements..."
+                            aria-label="Resume Input"></textarea>
+                    </div>
+                </div>
+
+                <!-- Analyze Button -->
+                <div class="button-section">
+                    <button id="analyzeBtn" class="btn btn-primary">
+                        <span>🔍</span>
+                        <span>Analyze Resume</span>
+                    </button>
+                </div>
+            </section>
+
+            <!-- Results Section -->
+            <section id="resultsSection" class="results-section hidden">
+                <div class="results-header">
+                    <h2>📈 Analysis Results</h2>
+                    <p class="subtitle">Here's how your resume matches the job description</p>
+                </div>
+
+                <!-- Score Overview -->
+                <div class="score-overview">
+                    <div class="score-card">
+                        <div class="circular-progress">
+                            <svg width="150" height="150">
+                                <defs>
+                                    <linearGradient id="gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                        <stop offset="0%" style="stop-color:#667eea;stop-opacity:1" />
+                                        <stop offset="100%" style="stop-color:#764ba2;stop-opacity:1" />
+                                    </linearGradient>
+                                </defs>
+                                <circle class="bg-circle" cx="75" cy="75" r="65"></circle>
+                                <circle class="progress-circle" cx="75" cy="75" r="65" stroke-dasharray="408.4"
+                                    stroke-dashoffset="408.4" id="overallCircle"></circle>
+                            </svg>
+                            <div class="score-text" id="overallScore">0</div>
+                        </div>
+                        <h3>Overall ATS Score</h3>
+                        <p class="score-label" id="overallLabel">Calculating...</p>
+                    </div>
+
+                    <div class="score-card">
+                        <h3>Skills Match</h3>
+                        <div class="score-value" id="skillsScore">0%</div>
+                        <p class="score-label">of required skills found</p>
+                        <div class="progress-bar-container">
+                            <div class="progress-bar">
+                                <div class="progress-fill" id="skillsProgress" style="width: 0%"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="score-card">
+                        <h3>Keyword Match</h3>
+                        <div class="score-value" id="keywordScore">0%</div>
+                        <p class="score-label">of key terms matched</p>
+                        <div class="progress-bar-container">
+                            <div class="progress-bar">
+                                <div class="progress-fill" id="keywordProgress" style="width: 0%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bullet Points Suggestions -->
+                <div class="bullet-points-section">
+                    <h3><span class="detail-icon">✨</span> Suggested Bullet Points for Your Resume</h3>
+                    <p class="subtitle mb-2">Add these impactful bullet points to align your resume with the job
+                        requirements:</p>
+                    <div id="bulletPointsList"></div>
+                </div>
+
+                <!-- Tailored Resume Section -->
+                <div class="tailored-resume-section">
+                    <div class="section-header">
+                        <h3><span class="detail-icon">📝</span> Your Tailored Resume</h3>
+                        <div class="button-group">
+                            <button id="copyResumeBtn" class="btn btn-secondary">
+                                <span>📋</span>
+                                <span>Copy Resume</span>
+                            </button>
+                            <button id="downloadResumeBtn" class="btn btn-secondary">
+                                <span>⬇️</span>
+                                <span>Download as Text</span>
+                            </button>
+                        </div>
+                    </div>
+                    <p class="subtitle mb-2">Optimized resume tailored specifically for this job description:</p>
+                    <div class="resume-preview" id="tailoredResumePreview">
+                        <div class="resume-content"></div>
+                    </div>
+                </div>
+
+                <!-- Details Grid -->
+                <div class="details-grid">
+                    <!-- Skills Analysis -->
+                    <div class="detail-card">
+                        <h3><span class="detail-icon">🎯</span> Skills Analysis</h3>
+                        <div>
+                            <h4 style="color: var(--success); margin-top: 1rem;">✓ Skills You Have</h4>
+                            <ul class="skill-list" id="presentSkills"></ul>
+
+                            <h4 style="color: var(--danger); margin-top: 1.5rem;">✗ Missing Skills</h4>
+                            <ul class="skill-list" id="missingSkills"></ul>
+                        </div>
+                    </div>
+
+                    <!-- Keywords Analysis -->
+                    <div class="detail-card">
+                        <h3><span class="detail-icon">🔑</span> Keywords Analysis</h3>
+                        <div>
+                            <h4 style="color: var(--success); margin-top: 1rem;">✓ Matched Keywords</h4>
+                            <ul class="keyword-list" id="matchedKeywords"></ul>
+
+                            <h4 style="color: var(--danger); margin-top: 1.5rem;">✗ Missing Keywords</h4>
+                            <ul class="keyword-list" id="missingKeywords"></ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recommendations -->
+                <div class="recommendations-section">
+                    <h3><span class="detail-icon">💡</span> Improvement Recommendations</h3>
+                    <div id="recommendationsList"></div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 ATS Resume Tracker. Built to help you land your dream job.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
